@@ -4,9 +4,11 @@
 
 ## 在线使用
 
-👉 **线上正式地址**：https://4mrqv7kq7p045.doubao.link/app/app_17m61vjkc1b
+👉 **线上正式地址（GitHub 部署）**：https://chenxuan008.github.io/fans-redeem-system/
 
-本仓库的 `index.html` 是一个轻量跳转页，打开后会自动进入上面的正式地址（国内访问更稳）。
+- 仓库首页 `index.html` 会全屏直接加载兑换系统，打开上面这个地址即可使用。
+- 首次使用需在仓库 **Settings → Pages → Source 选「GitHub Actions」** 保存一次，工作流会自动部署；之后每次 `push` 都会自动更新。
+- 备用地址（国内网络更稳，内容与上面完全一致）：https://4mrqv7kq7p045.doubao.link/app/app_17m61vjkc1b
 
 ## 功能一览
 
