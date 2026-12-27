@@ -1,1 +1,2 @@
-@@PLACEHOLDER@@
+// 说明：正式系统已改为由 GitHub Actions 从云端拉取最新单文件版本并发布到 Pages。
+// 本文件与 app.css 不再参与构建，保留仅为历史记录，可忽略或删除。
