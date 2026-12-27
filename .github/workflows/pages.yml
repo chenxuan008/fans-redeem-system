@@ -26,30 +26,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch latest app from cloud storage
+      - name: Fetch latest app
         run: |
-          mkdir -p _site
-          python3 - <<'PY'
-          import json, re, urllib.request
-          anon = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnbm9reHRqZnRyaHNqYmZrZnR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NDcyODEsImV4cCI6MjExMzEyMzI4MX0.56Dj_Lb6_bMwQVk3JCoQI2WBuY-H4sQAzAEVdJUeIyg"
-          base = "https://qgnokxtjftrhsjbfkftx.supabase.co/storage/v1"
-          hdr = {"Authorization": "Bearer " + anon, "apikey": anon, "Content-Type": "application/json"}
-          body = json.dumps({"prefix": "site", "limit": 200}).encode()
-          req = urllib.request.Request(base + "/object/list/redeem", data=body, method="POST", headers=hdr)
-          rows = json.load(urllib.request.urlopen(req, timeout=30))
-          names = [r["name"] for r in rows if re.fullmatch(r"index-'"'"(\\d+)'"'"\\.html", r["name"])]
-          names.sort(key=lambda n: int(re.findall(r"\\d+", n)[0]))
-          name = names[-1] if names else "index.html"
-          url = base + "/object/public/redeem/site/" + name
-          print("source:", url)
-          open("_site/index.html", "wb").write(urllib.request.urlopen(url, timeout=60).read())
-          PY
-          if [ ! -s _site/index.html ]; then
-            echo "fallback to repository index.html"
-            cp index.html _site/index.html
-          fi
-          touch _site/.nojekyll
-          wc -c _site/index.html
+          python3 scripts/fetch_latest.py || (echo "fetch failed, fallback" && mkdir -p _site && cp index.html _site/index.html && touch _site/.nojekyll)
+          ls -l _site
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
