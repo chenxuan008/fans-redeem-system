@@ -8,7 +8,7 @@ on:
     - cron: '17 * * * *'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,7 +26,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch latest app from cloud storage
+      - name: Fetch latest app
         run: |
           mkdir -p _site
           SRC="https://qgnokxtjftrhsjbfkftx.supabase.co/storage/v1/object/public/redeem/site/index.html"
@@ -37,6 +37,19 @@ jobs:
           fi
           touch _site/.nojekyll
           wc -c _site/index.html
+
+      - name: Sync into repository
+        run: |
+          if ! cmp -s _site/index.html index.html; then
+            cp _site/index.html index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "chore: sync latest app into repository"
+            git push
+          else
+            echo "repository already up to date"
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
